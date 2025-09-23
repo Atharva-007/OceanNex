@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sources - OceanNEX Marine Intelligence Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0066cc;
+            --ocean-blue: #0080cc;
+            --deep-blue: #003d66;
+            --light-blue: #e6f3ff;
+            --teal: #00ccaa;
+            --gradient: linear-gradient(135deg, #0066cc 0%, #00ccaa 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue) !important;
+        }
+
+        .navbar-nav .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-blue) !important;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: var(--gradient);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><path fill="rgba(255,255,255,0.1)" d="M0,160L60,144C120,128,240,96,360,90.7C480,85,600,107,720,122.7C840,139,960,149,1020,154.7L1080,160L1080,320L1020,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"/></svg>') repeat-x bottom;
+            animation: wave 10s linear infinite;
+        }
+
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+
+            100% {
+                background-position-x: 1000px;
+            }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Data Sources Section */
+        .data-sources-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Data Categories */
+        .data-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e7ff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            margin-right: 15px;
+        }
+
+        .category-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .category-description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .data-sources-list {
+            list-style: none;
+        }
+
+        .data-sources-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-sources-list li:last-child {
+            border-bottom: none;
+        }
+
+        .data-sources-list li i {
+            color: var(--teal);
+            margin-right: 12px;
+            width: 16px;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .partner-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: #f8fafc;
+            border: 1px solid #e0e7ff;
+            transition: all 0.3s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .partner-logo {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .partner-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .partner-type {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Real-time Stats */
+        .stats-section {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Data Quality Section */
+        .quality-section {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .quality-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e7ff;
+            transition: all 0.3s ease;
+        }
+
+        .quality-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .quality-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 auto 20px;
+        }
+
+        .quality-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .quality-description {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .quality-metric {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* API Section */
+        .api-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .api-content h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .api-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .api-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .api-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            color: #555;
+        }
+
+        .api-features li i {
+            color: var(--teal);
+            margin-right: 12px;
+        }
+
+        .api-code {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            color: #e6e6e6;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .api-code::before {
+            content: 'API Example';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--teal);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .api-code .keyword {
+            color: #ff6b6b;
+        }
+
+        .api-code .string {
+            color: #4ecdc4;
+        }
+
+        .api-code .comment {
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.5rem;
+            }
+
+            .data-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .api-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-water"></i> OceanNEX
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="capabilities.html">Capabilities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="data-sources.html">Data Sources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="header-section">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title">Data Sources</h1>
+                <p class="header-subtitle">
+                    Comprehensive oceanographic data from trusted global partners and advanced sensing networks
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Sources Section -->
+    <section class="data-sources-section">
+        <div class="container">
+            <h2 class="section-title">Global Data Collection Network</h2>
+            <p class="section-subtitle">
+                OceanNEX aggregates data from multiple authoritative sources to provide the most comprehensive marine
+                intelligence platform available.
+            </p>
+
+            <div class="data-categories">
+                <!-- Satellite Data -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <div class="category-title">Satellite Observations</div>
+                    </div>
+                    <p class="category-description">
+                        High-resolution satellite imagery and remote sensing data for comprehensive ocean surface
+                        monitoring.
+                    </p>
+                    <ul class="data-sources-list">
+                        <li><i class="fas fa-satellite-dish"></i> NASA MODIS Ocean Color Data</li>
+                        <li><i class="fas fa-satellite-dish"></i> ESA Sentinel-3 OLCI & SLSTR</li>
+                        <li><i class="fas fa-satellite-dish"></i> NOAA VIIRS Sea Surface Temperature</li>
+                        <li><i class="fas fa-satellite-dish"></i> Copernicus Marine Environment</li>
+                        <li><i class="fas fa-satellite-dish"></i> Planet Labs High-Resolution Imagery</li>
+                        <li><i class="fas fa-satellite-dish"></i> Jason-3 Altimetry Data</li>
+                    </ul>
+                </div>
+
+                <!-- In-Situ Sensors -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="category-title">In-Situ Measurements</div>
+                    </div>
+                    <p class="category-description">
+                        Real-time data from physical sensors deployed throughout the world's oceans.
+                    </p>
+                    <ul class="data-sources-list">
+                        <li><i class="fas fa-anchor"></i> Argo Float Network (4,000+ floats)</li>
+                        <li><i class="fas fa-ship"></i> Global Ocean Observing System</li>
+                        <li><i class="fas fa-water"></i> NOAA Buoy Network</li>
+                        <li><i class="fas fa-thermometer-half"></i> CTD Sensors (Temperature, Salinity, Depth)</li>
+                        <li><i class="fas fa-vial"></i> Chemical Analysis Stations</li>
+                        <li><i class="fas fa-wave-square"></i> Wave Height & Current Meters</li>
+                    </ul>
+                </div>
+
+                <!-- Marine Biology -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <div class="category-title">Marine Biology Data</div>
+                    </div>
+                    <p class="category-description">
+                        Comprehensive biological data from research institutions and conservation organizations.
+                    </p>
+                    <ul class="data-sources-list">
+                        <li><i class="fas fa-database"></i> Global Biodiversity Information Facility</li>
+                        <li><i class="fas fa-dna"></i> Ocean Biogeographic Information System</li>
+                        <li><i class="fas fa-fish"></i> FishBase Species Database</li>
+                        <li><i class="fas fa-location-arrow"></i> Animal Tracking Networks</li>
+                        <li><i class="fas fa-microscope"></i> PlanktonNet Image Database</li>
+                        <li><i class="fas fa-seedling"></i> AlgaeBase Algal Database</li>
+                    </ul>
+                </div>
+
+                <!-- Oceanographic Models -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="category-title">Oceanographic Models</div>
+                    </div>
+                    <p class="category-description">
+                        Advanced numerical models for ocean circulation, weather, and climate prediction.
+                    </p>
+                    <ul class="data-sources-list">
+                        <li><i class="fas fa-globe"></i> Global Ocean Forecasting System</li>
+                        <li><i class="fas fa-wind"></i> ECMWF Weather Forecasts</li>
+                        <li><i class="fas fa-water"></i> HYCOM Ocean Circulation Model</li>
+                        <li><i class="fas fa-snowflake"></i> Sea Ice Concentration Models</li>
+                        <li><i class="fas fa-cloud-rain"></i> Wave Forecast Models</li>
+                        <li><i class="fas fa-temperature-high"></i> Climate Change Projections</li>
+                    </ul>
+                </div>
+
+                <!-- Commercial Data -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-anchor"></i>
+                        </div>
+                        <div class="category-title">Commercial & Vessel Data</div>
+                    </div>
+                    <p class="category-description">
+                        Shipping, fishing, and commercial marine activity data for comprehensive ocean monitoring.
+                    </p>
+                    <ul class="data-sources-list">
+                        <li><i class="fas fa-ship"></i> Automatic Identification System (AIS)</li>
+                        <li><i class="fas fa-fish"></i> Global Fishing Watch</li>
+                        <li><i class="fas fa-route"></i> Marine Traffic Routes</li>
+                        <li><i class="fas fa-oil-can"></i> Oil Spill Detection Systems</li>
+                        <li><i class="fas fa-anchor"></i> Port Authority Data</li>
+                        <li><i class="fas fa-exclamation-triangle"></i> Maritime Safety Information</li>
+                    </ul>
+                </div>
+
+                <!-- Research Networks -->
+                <div class="category-card">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="category-title">Research Networks</div>
+                    </div>
+                    <p class="category-description">
+                        Collaborative research data from leading marine science institutions worldwide.
+                    </p>
+                    <ul class="data-sources-list">
+                        <li><i class="fas fa-graduation-cap"></i> Woods Hole Oceanographic Institution</li>
+                        <li><i class="fas fa-graduation-cap"></i> Scripps Institution of Oceanography</li>
+                        <li><i class="fas fa-globe"></i> International Ocean Drilling Program</li>
+                        <li><i class="fas fa-microscope"></i> Marine Biological Laboratory</li>
+                        <li><i class="fas fa-flask"></i> Ocean Carbon & Biogeochemistry</li>
+                        <li><i class="fas fa-leaf"></i> Long Term Ecological Research</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">Trusted Partners</h2>
+            <p class="section-subtitle">
+                Collaborating with leading organizations in oceanography, marine biology, and environmental monitoring
+            </p>
+
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="partner-name">NASA</div>
+                    <div class="partner-type">Space Agency</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="partner-name">NOAA</div>
+                    <div class="partner-type">Atmospheric Administration</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-globe-europe"></i>
+                    </div>
+                    <div class="partner-name">ESA</div>
+                    <div class="partner-type">European Space Agency</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="partner-name">Woods Hole</div>
+                    <div class="partner-type">Research Institution</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <div class="partner-name">Copernicus</div>
+                    <div class="partner-type">EU Earth Observation</div>
+                </div>
+
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <div class="partner-name">Global Fishing Watch</div>
+                    <div class="partner-type">Conservation Technology</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-time Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Live Data Metrics</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 50px;">
+                Real-time statistics from our global data collection network
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="4287">0</div>
+                    <div class="stat-label">Active Sensors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="156">0</div>
+                    <div class="stat-label">TB Daily Data</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">Satellites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="99.8">0</div>
+                    <div class="stat-label">% Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Quality Section -->
+    <section class="quality-section">
+        <div class="container">
+            <h2 class="section-title">Data Quality Assurance</h2>
+            <p class="section-subtitle">
+                Our rigorous quality control processes ensure the highest standards of data accuracy and reliability
+            </p>
+
+            <div class="quality-grid">
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4 class="quality-title">Validation</h4>
+                    <p class="quality-description">Multi-stage validation using cross-referencing and statistical
+                        analysis</p>
+                    <div class="quality-metric">99.7%</div>
+                </div>
+
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4 class="quality-title">Real-time Processing</h4>
+                    <p class="quality-description">Data processed and validated within minutes of collection</p>
+                    <div class="quality-metric">&lt; 5min</div>
+                </div>
+
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="quality-title">Reliability</h4>
+                    <p class="quality-description">Redundant systems and backup data sources ensure continuous
+                        availability</p>
+                    <div class="quality-metric">99.9%</div>
+                </div>
+
+                <div class="quality-card">
+                    <div class="quality-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 class="quality-title">Resolution</h4>
+                    <p class="quality-description">High spatial and temporal resolution for detailed analysis</p>
+                    <div class="quality-metric">1-5m</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Section -->
+    <section class="api-section">
+        <div class="container">
+            <div class="api-grid">
+                <div class="api-content">
+                    <h3>Developer API Access</h3>
+                    <p>Access our comprehensive marine data through our RESTful API. Perfect for researchers,
+                        developers, and organizations building marine applications.</p>
+
+                    <ul class="api-features">
+                        <li><i class="fas fa-check"></i> RESTful API with JSON responses</li>
+                        <li><i class="fas fa-check"></i> Real-time and historical data access</li>
+                        <li><i class="fas fa-check"></i> Comprehensive documentation</li>
+                        <li><i class="fas fa-check"></i> Rate limiting and authentication</li>
+                        <li><i class="fas fa-check"></i> SDKs for Python, R, and JavaScript</li>
+                        <li><i class="fas fa-check"></i> WebSocket connections for real-time data</li>
+                    </ul>
+
+                    <a href="login.html" class="btn btn-primary btn-lg">Get API Access</a>
+                </div>
+
+                <div class="api-code">
+                    <span class="comment"># Example: Get marine species data</span>
+                    <span class="keyword">import</span> oceannex
+
+                    <span class="comment"># Initialize client</span>
+                    client = oceannex.<span class="keyword">Client</span>(api_key=<span
+                        class="string">'your_api_key'</span>)
+
+                    <span class="comment"># Get species data for specific region</span>
+                    species_data = client.<span class="keyword">get_species_data</span>(
+                    lat=<span class="string">35.0</span>,
+                    lon=<span class="string">-120.0</span>,
+                    radius=<span class="string">50</span>, <span class="comment"># km</span>
+                    date_range=<span class="string">'2024-01-01/2024-12-31'</span>
+                    )
+
+                    <span class="comment"># Get ocean temperature</span>
+                    temp_data = client.<span class="keyword">get_temperature</span>(
+                    region=<span class="string">'pacific'</span>,
+                    depth_range=<span class="string">[0, 100]</span> <span class="comment"># meters</span>
+                    )
+
+                    <span class="keyword">print</span>(f<span class="string">"Found {len(species_data)} species"</span>)
+                    <span class="keyword">print</span>(f<span class="string">"Avg temp: {temp_data.mean()}°C"</span>)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animate stats on scroll
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                        entry.target.classList.add('animated');
+                        const target = entry.target;
+                        const finalValue = parseFloat(target.getAttribute('data-target'));
+                        let currentValue = 0;
+                        const increment = finalValue / 60;
+
+                        const timer = setInterval(() => {
+                            currentValue += increment;
+                            if (currentValue >= finalValue) {
+                                target.textContent = finalValue.toString();
+                                clearInterval(timer);
+                            } else {
+                                target.textContent = Math.floor(currentValue).toString();
+                            }
+                        }, 25);
+                    }
+                });
+            });
+
+            statNumbers.forEach(stat => observer.observe(stat));
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', animateStats);
+
+        // Simulate real-time data updates
+        setInterval(() => {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                if (stat.classList.contains('animated')) {
+                    const currentValue = parseFloat(stat.textContent);
+                    const variation = (Math.random() - 0.5) * 0.1; // ±5% variation
+                    const newValue = Math.max(0, currentValue * (1 + variation));
+                    stat.textContent = Math.floor(newValue).toString();
+                }
+            });
+        }, 5000); // Update every 5 seconds
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
++-------------------------------------------------------------------------------------------+
+| [1] PRIMARY NAV BAR                                                                       |
+|                                                                                           |
+|  OceanNex      Data Hub | Data Marketplace | Help & Docs         [Alert Bell] [User|
+|                                                                                           |
++-------------------------------------------------------------------------------------------+
+| [2] SECONDARY NAV (Tabs within Data Hub)                                                  |
+|                                                                                           |
+|  [ Map ]  [ Analytics ]  [ Data ]  |  Search Bar: "Find location, dataset, or vessel..." |
+|                                                                                           |
++-------------------------------------------------------------------------------------------+
+| [5] CONTROL PANEL | [3] MAIN MAP CANVAS                                    | [4] GLOBAL   |
+| (Left Sidebar)    | (Leaflet/Deck.gl Interactive Map)                      | CONTEXT      |
+|                   |                                                        | (Right Sidebar)|
+| +---------------+ |                                                        | +----------+ |
+| | Data Layers   | |                                                        | | Time     | |
+| | +-------------+ |                                                        | | Controls | |
+| | | [ ] SST     | |                                                        | | [Slider] | |
+| | | [x] Chloro. | |                                                        | |          | |
+| | | [ ] Vessels | |                                                        | | +------+ | |
+| | | [ ] eDNA    | |                                                        | | | Alert| | |
+| | +-------------+ |                                                        | | | Inbox| | |
+| |                 |                                                        | | +------+ | |
+| | Analysis Tools  | |                                                        | |  [ New ] | |
+| | +-------------+ |                                                        | | - Alert: | |
+| | | [ ] Draw    | |                                                        | |  Vessel  | |
+| | | [ ] Measure | |                                                        | |  'Maya'  | |
+| | +-------------+ |                                                        | |  in MPA  | |
+| |                 | |                                                        | | - Alert: | |
+| | AI Models       | |                                                        | |  SST     | |
+| | +-------------+ | |                                                        | |  Anomaly | |
+| | | [ ] IUU    | | |                                                        | +----------+ |
+| | | [ ] Bloom  | | |                                                        |              |
+| +---------------+ |                                                        |              |
+|                   |                                                        |              |
+|                   |                                                        |              |
++-------------------------------------------------------------------------------------------+
+| STATUS BAR                                                                                |
+|                                                                                           |
+|  Current View: Bay of Bengal | Data Updated: 10 mins ago | © NASA, MarineTraffic, OBIS   |
+|                                                                                           |
++-------------------------------------------------------------------------------------------+
